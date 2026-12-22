@@ -5,6 +5,12 @@ import { fitCallLinkProps } from "@/config/site";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import styles from "./page.module.css";
 
+const navItems = [
+  { href: "#how-it-helps", label: "How it helps" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
+] as const;
+
 const benefits = [
   [
     "01",
@@ -66,7 +72,7 @@ const questions = [
 export default function Home() {
   return (
     <div className={styles.page}>
-      <SiteHeader />
+      <SiteHeader navItems={navItems} />
 
       <main>
         <section className={styles.hero}>
@@ -155,7 +161,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.benefits}>
+        <section id="how-it-helps" className={styles.benefits}>
           <div className={`site-container ${styles.benefitGrid}`}>
             {benefits.map(([number, title, description]) => (
               <article key={number} className={styles.benefit}>
@@ -187,6 +193,7 @@ export default function Home() {
             </div>
 
             <aside
+              id="pricing"
               className={styles.summary}
               aria-label="Launch pricing summary"
             >
@@ -248,7 +255,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.faq}>
+        <section id="faq" className={styles.faq}>
           <div className={`site-container ${styles.faqInner}`}>
             <h2>Launch Q&A</h2>
             <div className={styles.questions}>

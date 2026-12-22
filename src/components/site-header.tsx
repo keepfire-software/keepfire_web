@@ -36,7 +36,6 @@ export function SiteHeader({
 
         <ActionLink
           {...fitCallLinkProps}
-          variant="outline"
           className="site-header-action"
           aria-label="Book a fit call"
         >

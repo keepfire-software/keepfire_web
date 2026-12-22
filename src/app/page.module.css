@@ -24,7 +24,7 @@
 .inclusions svg { flex-shrink: 0; margin-top: 3px; color: var(--success); }
 .cardAction { width: 100%; margin-top: 24px; }
 .finePrint { margin-top: 12px; font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--muted); }
-.benefits { padding-bottom: 48px; }
+.benefits { padding-bottom: 48px; scroll-margin-top: calc(var(--header-offset) + 24px); }
 .benefitGrid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .benefit { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; padding-block: 24px; border-top: 1px solid var(--border); }
 .benefit:last-child { padding-bottom: 0; }
@@ -40,7 +40,7 @@
 .includedList li::before { content: ""; grid-row: 1; width: 6px; height: 6px; margin-top: .45em; border-radius: 1px; background: var(--accent); }
 .includedLabel { font-size: .9375rem; font-weight: 600; line-height: 1.4; color: var(--foreground); }
 .includedDetail { grid-column: 2; margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--muted); }
-.summary { min-width: 0; align-self: start; padding: 24px 20px; background: var(--surface); border: 1px solid var(--accent-border); border-top: 2px solid var(--accent); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.summary { scroll-margin-top: calc(var(--header-offset) + 24px); min-width: 0; align-self: start; padding: 24px 20px; background: var(--surface); border: 1px solid var(--accent-border); border-top: 2px solid var(--accent); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 .summaryLead { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 .setup { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 20px; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
 .setup s { color: var(--muted); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
@@ -61,7 +61,7 @@
 .launch h2, .closing h2 { max-width: 22em; color: var(--foreground); font-size: 1.875rem; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: pretty; }
 .launchCopy { font-size: 1rem; line-height: 1.6; color: var(--muted); }
 .launchNote { margin-top: 20px; color: var(--body-text); font-size: .9375rem; line-height: 1.5; font-weight: 500; }
-.faq { padding-block: 48px; }
+.faq { padding-block: 48px; scroll-margin-top: var(--header-offset); }
 .faqInner { max-width: 51.25rem; }
 .faq h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; color: var(--foreground); }
 .questions { margin-top: 24px; border-bottom: 1px solid var(--border); }
