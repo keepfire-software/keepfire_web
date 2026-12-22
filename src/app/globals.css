@@ -27,6 +27,8 @@
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
   --page-gutter: 16px;
   --page-max: 70rem;
+  /* Space covered by the pinned header; it only pins from 48rem up. Uses rem so it grows with enlarged text. */
+  --header-offset: 0px;
   --motion-fast: 130ms;
   --ease-standard: cubic-bezier(.2, 0, 0, 1);
 }
@@ -92,7 +94,7 @@ body {
 .site-header { padding-block: 12px; }
 .site-header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; order: 3; width: 100%; }
-.site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+.site-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--muted); }
 .site-nav a:hover { color: var(--foreground); }
 .site-header-action { padding-inline: 12px; font-size: 14px; }
 .brand-lockup { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: .09em; color: var(--foreground); }
@@ -102,12 +104,15 @@ body {
 
 @media (min-width: 24rem) { :root { --page-gutter: 20px; } }
 @media (min-width: 48rem) {
-  :root { --page-gutter: 40px; }
-  .site-header { padding-block: 18px; }
+  :root { --page-gutter: 40px; --header-offset: 5.1875rem; }
+  .site-header { position: sticky; top: 0; z-index: 10; padding-block: 18px; background: var(--background); border-bottom: 1px solid var(--border); }
   .site-nav { order: 0; width: auto; }
   .brand-lockup { font-size: 15px; gap: 11px; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-fast: 0ms; }
 }
