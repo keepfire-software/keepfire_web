@@ -31,8 +31,14 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(price.locator("s")).toHaveCSS("text-decoration-line", "line-through");
     await expect(price.getByText("$0", { exact: true })).toBeVisible();
     await expect(price.getByText(/first 5 customers/)).toBeVisible();
-    await expect(price.getByText(/within 30 days of going live.*refund your first payment in full/)).toBeVisible();
-    await expect(page.getByText(/21 days/)).toHaveCount(0);
+    await expect(price.getByText(/within 30 days of going live.*refund your first subscription payment and any implementation fee paid/)).toBeVisible();
+    for (const card of [price, page.getByRole("complementary", { name: "Launch pricing summary" })]) {
+      await expect(card.getByText(/Up to 15 active users and one agreed phone integration/)).toBeVisible();
+      await expect(card.getByText(/Additional numbers quoted individually/)).toBeVisible();
+      await expect(card.getByText(/Keepfire pays for staff text alerts/)).toBeVisible();
+      await expect(card.getByText(/Twilio subaccount separately at month-end.*nonrefundable/)).toBeVisible();
+    }
+    await expect(page.getByText(/21 days|normal call usage.*included|first month upfront/i)).toHaveCount(0);
     await expectContentFits(page);
 
     await expect(
@@ -59,10 +65,10 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(summary.locator("s")).toContainText("$1,000");
     await expect(summary.locator("s")).toHaveCSS("text-decoration-line", "line-through");
     await expect(summary.getByText(/Waived for our first 5 customers/i)).toBeVisible();
-    await expect(summary.getByText("Month-to-month")).toBeVisible();
-    await expect(summary.getByText("First payment refundable within 30 days of going live")).toBeVisible();
+    await expect(summary.getByText("Month-to-month from go-live")).toBeVisible();
+    await expect(summary.getByText(/within 30 days of going live.*refund your first subscription payment and any implementation fee paid/)).toBeVisible();
     await expect(summary.getByText(/recovered/).first()).toBeVisible();
-    await expect(summary.getByText(/Example: at a 50% gross margin/)).toBeVisible();
+    await expect(summary.getByText(/At a 50% gross margin/)).toBeVisible();
     await expectContentFits(page);
 
     const calls = page.getByRole("link", { name: /Book a.*fit call/ });
@@ -88,6 +94,20 @@ for (const width of [320, 390, 768, 1440]) {
     await expectContentFits(page);
     await question.click();
     await expect(page.locator("details").first()).not.toHaveAttribute("open");
+
+    for (const [label, detail] of [
+      ["What will it cost?", /no free trial/],
+      ["How does the 30-day refund work?", /Your request cancels renewal.*keep both app access and routing.*refund all amounts paid/],
+      ["Can I keep my phone number?", /conditional forwarding.*tracking number.*verified events/],
+      ["Can I cancel anytime?", /stops renewal.*paid billing period/],
+    ] as const) {
+      const faq = page.locator("details").filter({ hasText: label });
+      await faq.locator("summary").click();
+      await expect(faq.locator("p")).toBeVisible();
+      await expect(faq.locator("p")).toHaveText(detail);
+      await expectContentFits(page);
+      await faq.locator("summary").click();
+    }
 
     await page.screenshot({ path: testInfo.outputPath(`pricing-${width}.png`), fullPage: true });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });

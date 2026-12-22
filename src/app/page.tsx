@@ -20,7 +20,7 @@ const benefits = [
   [
     "02",
     "Keep follow-up from disappearing",
-    "Callbacks and estimates stay visible until they are handled.",
+    "Callbacks and agreed estimate follow-up stay visible until they are handled.",
   ],
   [
     "03",
@@ -33,22 +33,28 @@ const included = [
   ["Missed-call recovery", ""],
   [
     "Callback and estimate follow-up",
-    "For estimates sent through Keepfire or your existing software, where an integration is supported.",
+    "Estimate follow-up is available by specific agreement, subject to setup and integration checks.",
   ],
   ["Clear owners for every follow-up", ""],
   [
     "Incoming calls and staff text alerts",
-    "Connect your existing business phone system or set up a business line with Keepfire. Your team receives text alerts when a follow-up needs attention. Keepfire doesn’t text your customers.",
+    "Connect eligible missed calls through conditional forwarding, a tracking number or verified phone-provider events. Keepfire pays for text alerts sent only to opted-in staff.",
   ],
   ["Done-for-you setup and configuration", ""],
   ["Owner onboarding and team training", ""],
-  ["Launch support", ""],
+  ["Launch support", "Reasonable efforts to respond promptly Monday–Friday, 9 am–5 pm Eastern, excluding holidays. Critical incidents outside those hours are handled on a best-effort basis. Availability, response and resolution times are not guaranteed."],
 ] as const;
 
 const terms = [
-  "Month-to-month",
-  "First payment refundable within 30 days of going live",
+  "Month-to-month from go-live",
+  "Up to 15 active users and one agreed phone integration",
+  "Additional numbers quoted individually",
+  "Keepfire pays for staff text alerts",
 ] as const;
+
+const usageCosts = "You pay all charges on your dedicated Twilio subaccount separately at month-end. These charges are nonrefundable.";
+
+const refundOffer = "Ask within 30 days of going live and we’ll refund your first subscription payment and any implementation fee paid, no questions asked.";
 
 const questions = [
   [
@@ -57,11 +63,19 @@ const questions = [
   ],
   [
     "Can I keep my phone number?",
-    "Usually, yes. Your phone provider can forward just missed and busy calls to Keepfire, or send every call through Keepfire first. If your provider supports an integration, we may be able to connect without changing how calls are routed. You can also start with a Keepfire tracking number that forwards to your current line, or use a Keepfire number as your main business number. We’ll work out the best fit with you.",
+    "Yes, where supported. We can connect missed or busy calls through conditional forwarding, set up a tracking number that forwards to your current line, or use verified events from your phone provider. We’ll confirm compatibility and test routing with you before go-live.",
   ],
   [
     "What will it cost?",
-    "Launch pricing is $500/month. Implementation is $1,000, waived for our first 5 customers. You pay the first month upfront, and it’s month-to-month from there. If it wasn’t worth it, ask within 30 days of going live and we’ll refund your first payment in full, no questions asked.",
+    `The paid subscription starts at go-live, at $500/month for up to 15 active users and one agreed phone integration. Additional numbers are quoted individually. The $1,000 one-time implementation fee is waived for our first 5 customers. There is no free trial. ${usageCosts}`,
+  ],
+  [
+    "How does the 30-day refund work?",
+    `${refundOffer} Email ethanprice082@gmail.com to request a refund. Your request cancels renewal. We’ll coordinate safe restoration of your phone routing within seven days of your request or by the end of the original 30-day window, whichever comes first. If seven days or fewer remain, you can keep both app access and routing through the end of the window or stop sooner. ${usageCosts} Charges continue while routing remains active. If Keepfire cannot activate service, we refund all amounts paid.`,
+  ],
+  [
+    "Can I cancel anytime?",
+    "Yes. Ordinary cancellation stops renewal and lets you keep service through the paid billing period. Final Twilio subaccount charges are settled separately. We’ll coordinate safe restoration of your phone routing. Request a refund separately if eligible.",
   ],
   [
     "Can I book a call before setup is available?",
@@ -113,13 +127,12 @@ export default function Home() {
                   <span className={styles.priceUnit}>/ month</span>
                 </div>
                 <p className={styles.refund}>
-                  Not worth it? Ask within 30 days of going live and we&apos;ll
-                  refund your first payment in full, no questions asked.
+                  {refundOffer}
                 </p>
 
                 <div className={styles.offer}>
                   <p className={styles.eyebrow}>Founding launch offer</p>
-                  <p className={styles.offerLabel}>Implementation fee</p>
+                  <p className={styles.offerLabel}>One-time implementation fee</p>
                   <div className={styles.offerAmount}>
                     <s aria-label="Regular implementation fee: $1,000">
                       $1,000
@@ -132,23 +145,14 @@ export default function Home() {
                 </div>
 
                 <ul className={styles.inclusions}>
-                  <li>
-                    <Check size={16} strokeWidth={1.75} aria-hidden="true" />
-                    Setup and training included
-                  </li>
-                  <li>
-                    <Check size={16} strokeWidth={1.75} aria-hidden="true" />
-                    Normal call usage and staff text alerts included
-                  </li>
-                  <li>
-                    <Check size={16} strokeWidth={1.75} aria-hidden="true" />
-                    Month-to-month
-                  </li>
-                  <li>
-                    <Check size={16} strokeWidth={1.75} aria-hidden="true" />
-                    First payment refundable
-                  </li>
+                  {terms.map((term) => (
+                    <li key={term}>
+                      <Check size={16} strokeWidth={1.75} aria-hidden="true" />
+                      {term}
+                    </li>
+                  ))}
                 </ul>
+                <p className={styles.usage}>{usageCosts}</p>
 
                 <ActionLink {...fitCallLinkProps} className={styles.cardAction}>
                   Book a 20-minute fit call
@@ -197,7 +201,7 @@ export default function Home() {
               className={styles.summary}
               aria-label="Launch pricing summary"
             >
-              <p className={styles.summaryLead}>All of this for</p>
+              <p className={styles.summaryLead}>Subscription from go-live</p>
               <div className={styles.price}>
                 <span className={styles.priceValue}>$500</span>
                 <span className={styles.priceUnit}>/ month</span>
@@ -221,10 +225,12 @@ export default function Home() {
                 ))}
               </ul>
 
+              <p className={styles.usage}>{usageCosts}</p>
+              <p className={styles.refund}>{refundOffer}</p>
+
               <div className={styles.payback}>
                 <p className={styles.paybackLead}>
-                  Example: at a 50% gross margin, $1,000 recovered covers the
-                  month.
+                  At a 50% gross margin, $1,000 recovered covers the monthly subscription. Phone charges and implementation, if applicable, are additional.
                 </p>
                 <p className={styles.paybackMath}>
                   <span className={styles.paybackValue}>$1,000</span> in
@@ -289,8 +295,9 @@ export default function Home() {
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </ActionLink>
               <span className={styles.finePrint}>
-                $500/month at launch. $1,000 implementation fee waived for our
-                first 5 customers.
+                $500/month from go-live plus separate, nonrefundable Twilio
+                subaccount charges. $1,000 one-time implementation fee waived
+                for our first 5 customers.
               </span>
             </div>
           </div>
