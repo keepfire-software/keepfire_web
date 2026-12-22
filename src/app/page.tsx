@@ -25,11 +25,14 @@ const benefits = [
 
 const included = [
   ["Missed-call recovery", ""],
-  ["Callback and estimate follow-up", ""],
-  ["Job loose-end tracking", ""],
   [
-    "Phone and text infrastructure",
-    "Keep your existing number, with normal calling and texting included.",
+    "Callback and estimate follow-up",
+    "For estimates sent through Keepfire or your existing software, where an integration is supported.",
+  ],
+  ["Clear owners for every follow-up", ""],
+  [
+    "Incoming calls and staff text alerts",
+    "Connect your existing business phone system or set up a business line with Keepfire. Your team receives text alerts when a follow-up needs attention. Keepfire doesn’t text your customers.",
   ],
   ["Done-for-you setup and configuration", ""],
   ["Owner onboarding and team training", ""],
@@ -37,9 +40,8 @@ const included = [
 ] as const;
 
 const terms = [
-  "First 21 days free",
   "Month-to-month",
-  "First paid month refundable",
+  "First payment refundable within 30 days of going live",
 ] as const;
 
 const questions = [
@@ -49,11 +51,11 @@ const questions = [
   ],
   [
     "Can I keep my phone number?",
-    "Yes. Keepfire is designed to work with the number your customers already call.",
+    "Usually, yes. Your phone provider can forward just missed and busy calls to Keepfire, or send every call through Keepfire first. If your provider supports an integration, we may be able to connect without changing how calls are routed. You can also start with a Keepfire tracking number that forwards to your current line, or use a Keepfire number as your main business number. We’ll work out the best fit with you.",
   ],
   [
     "What will it cost?",
-    "Launch pricing is $500/month. Implementation is $1,000, waived for our first 5 customers. Your first 21 days are free. We will confirm the final plan before any commitment.",
+    "Launch pricing is $500/month. Implementation is $1,000, waived for our first 5 customers. You pay the first month upfront, and it’s month-to-month from there. If it wasn’t worth it, ask within 30 days of going live and we’ll refund your first payment in full, no questions asked.",
   ],
   [
     "Can I book a call before setup is available?",
@@ -104,7 +106,10 @@ export default function Home() {
                   <span className={styles.priceValue}>$500</span>
                   <span className={styles.priceUnit}>/ month</span>
                 </div>
-                <p className={styles.trial}>First 21 days free.</p>
+                <p className={styles.refund}>
+                  Not worth it? Ask within 30 days of going live and we&apos;ll
+                  refund your first payment in full, no questions asked.
+                </p>
 
                 <div className={styles.offer}>
                   <p className={styles.eyebrow}>Founding launch offer</p>
@@ -127,7 +132,7 @@ export default function Home() {
                   </li>
                   <li>
                     <Check size={16} strokeWidth={1.75} aria-hidden="true" />
-                    Normal phone/text usage included
+                    Normal call usage and staff text alerts included
                   </li>
                   <li>
                     <Check size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -135,7 +140,7 @@ export default function Home() {
                   </li>
                   <li>
                     <Check size={16} strokeWidth={1.75} aria-hidden="true" />
-                    First paid month refundable
+                    First payment refundable
                   </li>
                 </ul>
 
@@ -211,7 +216,8 @@ export default function Home() {
 
               <div className={styles.payback}>
                 <p className={styles.paybackLead}>
-                  $1,000 recovered can cover the month.
+                  Example: at a 50% gross margin, $1,000 recovered covers the
+                  month.
                 </p>
                 <p className={styles.paybackMath}>
                   <span className={styles.paybackValue}>$1,000</span> in
@@ -276,7 +282,8 @@ export default function Home() {
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </ActionLink>
               <span className={styles.finePrint}>
-                $500/month at launch, $1000 implementation fee waived
+                $500/month at launch. $1,000 implementation fee waived for our
+                first 5 customers.
               </span>
             </div>
           </div>

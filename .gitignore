@@ -44,3 +44,8 @@ next-env.d.ts
 
 # product context (local only)
 _product_context/
+
+# internal documentation (local only)
+/README.md
+/AGENTS.md
+/docs/
