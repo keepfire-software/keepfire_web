@@ -96,10 +96,10 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator("details").first()).not.toHaveAttribute("open");
 
     for (const [label, detail] of [
-      ["What will it cost?", /no free trial/],
-      ["How does the 30-day refund work?", /Your request cancels renewal.*keep both app access and routing.*refund all amounts paid/],
-      ["Can I keep my phone number?", /conditional forwarding.*tracking number.*verified events/],
-      ["Can I cancel anytime?", /stops renewal.*paid billing period/],
+      ["What will it cost?", /\$500 a month from go-live.*phone charges.*\$1,000 setup fee/],
+      ["How does the 30-day refund work?", /within 30 days.*first month.*setup fee.*Phone charges aren’t refundable/],
+      ["Can I keep my phone number?", /Usually, yes.*phone provider/],
+      ["Can I cancel anytime?", /Cancel through Stripe.*end of your paid month/],
     ] as const) {
       const faq = page.locator("details").filter({ hasText: label });
       await faq.locator("summary").click();

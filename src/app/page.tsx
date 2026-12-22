@@ -59,27 +59,23 @@ const refundOffer = "Ask within 30 days of going live and we’ll refund your fi
 const questions = [
   [
     "When can I get started?",
-    "Fit calls are open now. We’re selecting the first 5 HVAC companies for launch and will schedule setup as launch slots open.",
+    "We’re booking 20-minute fit calls now. We’ll talk through your phone setup and find a launch date that works for you.",
   ],
   [
     "Can I keep my phone number?",
-    "Yes, where supported. We can connect missed or busy calls through conditional forwarding, set up a tracking number that forwards to your current line, or use verified events from your phone provider. We’ll confirm compatibility and test routing with you before go-live.",
+    "Usually, yes. We’ll check what your phone provider supports before we change anything.",
   ],
   [
     "What will it cost?",
-    `The paid subscription starts at go-live, at $500/month for up to 15 active users and one agreed phone integration. Additional numbers are quoted individually. The $1,000 one-time implementation fee is waived for our first 5 customers. There is no free trial. ${usageCosts}`,
+    "It’s $500 a month from go-live, plus phone charges. We waive the $1,000 setup fee for our first five customers.",
   ],
   [
     "How does the 30-day refund work?",
-    `${refundOffer} Email ethanprice082@gmail.com to request a refund. Your request cancels renewal. We’ll coordinate safe restoration of your phone routing within seven days of your request or by the end of the original 30-day window, whichever comes first. If seven days or fewer remain, you can keep both app access and routing through the end of the window or stop sooner. ${usageCosts} Charges continue while routing remains active. If Keepfire cannot activate service, we refund all amounts paid.`,
+    "Email us within 30 days of going live for a refund of your first month and any setup fee you paid. Phone charges aren’t refundable.",
   ],
   [
     "Can I cancel anytime?",
-    "Yes. Ordinary cancellation stops renewal and lets you keep service through the paid billing period. Final Twilio subaccount charges are settled separately. We’ll coordinate safe restoration of your phone routing. Request a refund separately if eligible.",
-  ],
-  [
-    "Can I book a call before setup is available?",
-    "Absolutely. A 20-minute fit call is the best way to see whether Keepfire fits your shop and to hear the expected launch timing.",
+    "Yes. Cancel through Stripe and you’ll keep access through the end of your paid month.",
   ],
 ] as const;
 
