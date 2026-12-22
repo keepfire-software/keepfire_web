@@ -22,6 +22,7 @@
 .inclusions { display: grid; gap: 12px; margin-top: 24px; font-size: .9375rem; line-height: 1.5; }
 .inclusions li { display: flex; align-items: flex-start; gap: 12px; }
 .inclusions svg { flex-shrink: 0; margin-top: 3px; color: var(--success); }
+.usage { margin-top: 16px; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 .cardAction { width: 100%; margin-top: 24px; }
 .finePrint { margin-top: 12px; font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--muted); }
 .benefits { padding-bottom: 48px; scroll-margin-top: calc(var(--header-offset) + 24px); }
