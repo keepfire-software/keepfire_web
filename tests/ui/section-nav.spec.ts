@@ -100,3 +100,25 @@ for (const width of [768, 1440]) {
     }
   });
 }
+
+for (const width of [390, 1440]) {
+  test(`section links work again after scrolling away at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    for (const [label, id] of sections) {
+      const link = page.getByRole("link", { name: label, exact: true });
+      await link.click();
+      await expectLanded(page, id, width >= 768);
+      const landed = await page.evaluate(() => window.scrollY);
+
+      // Phones return to the header to reach the link; desktop scrolls a bit.
+      await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }),
+        width < 768 ? 0 : landed - 300);
+      await settledScrollY(page);
+      await link.click();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(landed - 2);
+      await expectLanded(page, id, width >= 768);
+    }
+  });
+}

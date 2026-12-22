@@ -26,11 +26,19 @@ export function SiteHeader({
 
         {navItems.length > 0 ? (
           <nav aria-label="Primary navigation" className="site-nav">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              // Next's Link ignores repeat clicks on the current hash; a native
+              // anchor always scrolls back to its section.
+              item.href.startsWith("#") ? (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ) : (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
         ) : null}
 
