@@ -31,6 +31,8 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(price.locator("s")).toHaveCSS("text-decoration-line", "line-through");
     await expect(price.getByText("$0", { exact: true })).toBeVisible();
     await expect(price.getByText(/first 5 customers/)).toBeVisible();
+    await expect(price.getByText(/within 30 days of going live.*refund your first payment in full/)).toBeVisible();
+    await expect(page.getByText(/21 days/)).toHaveCount(0);
     await expectContentFits(page);
 
     await expect(
@@ -40,8 +42,8 @@ for (const width of [320, 390, 768, 1440]) {
     for (const item of [
       "Missed-call recovery",
       "Callback and estimate follow-up",
-      "Job loose-end tracking",
-      "Phone and text infrastructure",
+      "Clear owners for every follow-up",
+      "Incoming calls and staff text alerts",
       "Done-for-you setup and configuration",
       "Owner onboarding and team training",
       "Launch support",
@@ -57,11 +59,10 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(summary.locator("s")).toContainText("$1,000");
     await expect(summary.locator("s")).toHaveCSS("text-decoration-line", "line-through");
     await expect(summary.getByText(/Waived for our first 5 customers/i)).toBeVisible();
-    await expect(summary.getByText("First 21 days free")).toBeVisible();
     await expect(summary.getByText("Month-to-month")).toBeVisible();
-    await expect(summary.getByText("First paid month refundable")).toBeVisible();
+    await expect(summary.getByText("First payment refundable within 30 days of going live")).toBeVisible();
     await expect(summary.getByText(/recovered/).first()).toBeVisible();
-    await expect(summary.getByText(/profit = Keepfire/)).toBeVisible();
+    await expect(summary.getByText(/Example: at a 50% gross margin/)).toBeVisible();
     await expectContentFits(page);
 
     const calls = page.getByRole("link", { name: /Book a.*fit call/ });
