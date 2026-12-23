@@ -274,9 +274,9 @@ export default function Home() {
                 </details>
               ))}
             </div>
-            <p className={styles.finePrint}>
-              Still have a question?{" "}
-              <a href="mailto:support@keepfire.app">Contact us</a>
+            <p className={styles.faqContact}>
+              Still have a question? Contact{" "}
+              <a href="mailto:support@keepfire.app">support@keepfire.app</a>
             </p>
           </div>
         </section>
