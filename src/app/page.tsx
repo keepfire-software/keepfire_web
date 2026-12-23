@@ -38,7 +38,7 @@ const included = [
   ["Clear owners for every follow-up", ""],
   [
     "Incoming calls and staff text alerts",
-    "Connect eligible missed calls through conditional forwarding, a tracking number or verified phone-provider events. Keepfire pays for text alerts sent only to opted-in staff.",
+    "Connect eligible missed calls through conditional forwarding, a tracking number or verified phone-provider events. Text alerts are sent only to opted-in staff.",
   ],
   ["Done-for-you setup and configuration", ""],
   ["Owner onboarding and team training", ""],
@@ -49,10 +49,9 @@ const terms = [
   "Month-to-month from go-live",
   "Up to 15 active users and one agreed phone integration",
   "Additional numbers quoted individually",
-  "Keepfire pays for staff text alerts",
 ] as const;
 
-const usageCosts = "You pay all charges on your dedicated Twilio subaccount separately at month-end. These charges are nonrefundable.";
+const usageCosts = "Phone and messaging usage charges are billed separately at cost each month and are nonrefundable. Staff text alerts are included.";
 
 const refundOffer = "Ask within 30 days of going live and we’ll refund your first subscription payment and any implementation fee paid, no questions asked.";
 
@@ -275,6 +274,10 @@ export default function Home() {
                 </details>
               ))}
             </div>
+            <p className={styles.finePrint}>
+              Still have a question?{" "}
+              <a href="mailto:support@keepfire.app">Contact us</a>
+            </p>
           </div>
         </section>
 
@@ -291,9 +294,10 @@ export default function Home() {
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </ActionLink>
               <span className={styles.finePrint}>
-                $500/month from go-live plus separate, nonrefundable Twilio
-                subaccount charges. $1,000 one-time implementation fee waived
-                for our first 5 customers.
+                $500/month from go-live. Phone and messaging usage charges are
+                billed separately at cost each month and are nonrefundable.
+                Staff text alerts are included. $1,000 one-time implementation
+                fee waived for our first 5 customers.
               </span>
             </div>
           </div>
