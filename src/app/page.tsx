@@ -274,6 +274,10 @@ export default function Home() {
                 </details>
               ))}
             </div>
+            <p className={styles.finePrint}>
+              Still have a question?{" "}
+              <a href="mailto:support@keepfire.app">Contact us</a>
+            </p>
           </div>
         </section>
 
