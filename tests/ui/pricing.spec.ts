@@ -35,8 +35,7 @@ for (const width of [320, 390, 768, 1440]) {
     for (const card of [price, page.getByRole("complementary", { name: "Launch pricing summary" })]) {
       await expect(card.getByText(/Up to 15 active users and one agreed phone integration/)).toBeVisible();
       await expect(card.getByText(/Additional numbers quoted individually/)).toBeVisible();
-      await expect(card.getByText(/Keepfire pays for staff text alerts/)).toBeVisible();
-      await expect(card.getByText(/Twilio subaccount separately at month-end.*nonrefundable/)).toBeVisible();
+      await expect(card.getByText("Phone and messaging usage charges are billed separately at cost each month and are nonrefundable. Staff text alerts are included.")).toBeVisible();
     }
     await expect(page.getByText(/21 days|normal call usage.*included|first month upfront/i)).toHaveCount(0);
     await expectContentFits(page);
