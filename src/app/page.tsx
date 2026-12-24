@@ -58,7 +58,7 @@ const refundOffer = "Ask within 30 days of going live and we’ll refund your fi
 const questions = [
   [
     "When can I get started?",
-    "We’re booking 20-minute fit calls now. We’ll talk through your phone setup and find a launch date that works for you.",
+    "We’re booking 20-minute fit calls now. We’ll talk through your shop’s setup and find a launch date that works for you.",
   ],
   [
     "How does setup work?",
