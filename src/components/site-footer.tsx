@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="site-container site-footer-inner">
         <span>&copy; {new Date().getFullYear()} {siteConfig.name}</span>
         <span>
-          Missed-call recovery and follow-up for small HVAC companies.
+          Helping HVAC companies recover revenue and keep customer commitments.
         </span>
       </div>
     </footer>

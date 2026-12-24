@@ -73,6 +73,9 @@
 .questions details[open] svg { transform: rotate(180deg); }
 .answer { padding-bottom: 24px; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
 .closingCopy { max-width: 32em; margin-top: 20px; color: var(--muted); font-size: 1.0625rem; line-height: 1.6; }
+.faqContact { margin-top: 28px; color: var(--muted); font-size: 1.0625rem; line-height: 1.6; }
+.faqContact a { color: var(--accent, var(--foreground)); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.faqContact a:hover { opacity: 0.8; }
 
 @media (min-width: 36rem) {
   .heroGrid { max-width: 38rem; }
