@@ -12,6 +12,7 @@
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-top: 16px; font-variant-numeric: tabular-nums; }
 .priceValue { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -.025em; color: var(--foreground); }
 .priceUnit { font-size: 1.0625rem; color: var(--muted); }
+.pricePrefix { flex-basis: 100%; font-size: .875rem; line-height: 1.5; color: var(--muted); }
 .refund { margin-top: 12px; font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--accent-hover); }
 .offer { margin-top: 24px; padding: 20px 16px; border: 1px solid var(--accent-border); border-radius: var(--radius-group); background: var(--accent-tint); }
 .offerLabel { margin-top: 12px; font-size: .875rem; color: var(--body-text); }

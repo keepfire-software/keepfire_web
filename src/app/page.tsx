@@ -118,7 +118,7 @@ export default function Home() {
               <div>
                 <p className={styles.eyebrow}>Launch pricing</p>
                 <div className={styles.price}>
-                  <span className={styles.priceUnit}>Starting at</span>
+                  <span className={styles.pricePrefix}>Starting at</span>
                   <span className={styles.priceValue}>$500</span>
                   <span className={styles.priceUnit}>/ month</span>
                 </div>
@@ -199,7 +199,7 @@ export default function Home() {
             >
               <p className={styles.summaryLead}>Subscription from go-live</p>
               <div className={styles.price}>
-                <span className={styles.priceUnit}>Starting at</span>
+                <span className={styles.pricePrefix}>Starting at</span>
                 <span className={styles.priceValue}>$500</span>
                 <span className={styles.priceUnit}>/ month</span>
               </div>
