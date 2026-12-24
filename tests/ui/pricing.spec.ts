@@ -108,6 +108,17 @@ for (const width of [320, 390, 768, 1440]) {
       await faq.locator("summary").click();
     }
 
+    const setup = page.locator("details").filter({ hasText: "How does setup work?" });
+    await setup.locator("summary").click();
+    await expect(setup.locator("p")).toHaveText([
+      /free assessment/,
+      /connect the agreed integrations/,
+      /Your subscription begins when you go live.*within 30 days of going live.*nonrefundable/,
+    ]);
+    await expectContentFits(page);
+    await setup.screenshot({ path: testInfo.outputPath(`setup-faq-${width}.png`) });
+    await setup.locator("summary").click();
+
     await page.screenshot({ path: testInfo.outputPath(`pricing-${width}.png`), fullPage: true });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     await page.screenshot({ path: testInfo.outputPath(`pricing-${width}-large-text.png`), fullPage: true });

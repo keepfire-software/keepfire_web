@@ -58,7 +58,11 @@ const refundOffer = "Ask within 30 days of going live and we’ll refund your fi
 const questions = [
   [
     "When can I get started?",
-    "We’re booking 20-minute fit calls now. We’ll talk through your phone setup and find a launch date that works for you.",
+    "We’re booking 20-minute fit calls now. We’ll talk through your shop’s setup and find a launch date that works for you.",
+  ],
+  [
+    "How does setup work?",
+    "We start with a free assessment of your shop's current processes to identify where Keepfire could recover revenue and improve customer follow-through.\n\nIf you're a good fit, we'll configure Keepfire around your existing tools and workflows, connect the agreed integrations, and train your team.\n\nYour subscription begins when you go live. If you're not satisfied, you can request a refund of your first subscription payment and any implementation fee paid within 30 days of going live. Separate text and phone usage charges are nonrefundable.",
   ],
   [
     "Can I keep my phone number?",
@@ -118,7 +122,7 @@ export default function Home() {
               <div>
                 <p className={styles.eyebrow}>Launch pricing</p>
                 <div className={styles.price}>
-                  <span className={styles.priceUnit}>Starting at</span>
+                  <span className={styles.pricePrefix}>Starting at</span>
                   <span className={styles.priceValue}>$500</span>
                   <span className={styles.priceUnit}>/ month</span>
                 </div>
@@ -180,6 +184,10 @@ export default function Home() {
               <h2 className={styles.includedTitle}>
                 What Keepfire brings to your shop
               </h2>
+              <p className={styles.includedLead}>
+                We configure Keepfire around your team&apos;s existing tools,
+                workflows, and follow-up needs.
+              </p>
               <ul className={styles.includedList}>
                 {included.map(([label, detail]) => (
                   <li key={label}>
@@ -199,7 +207,7 @@ export default function Home() {
             >
               <p className={styles.summaryLead}>Subscription from go-live</p>
               <div className={styles.price}>
-                <span className={styles.priceUnit}>Starting at</span>
+                <span className={styles.pricePrefix}>Starting at</span>
                 <span className={styles.priceValue}>$500</span>
                 <span className={styles.priceUnit}>/ month</span>
               </div>
@@ -272,7 +280,11 @@ export default function Home() {
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className={styles.answer}>{answer}</p>
+                  {answer.split("\n\n").map((paragraph) => (
+                    <p key={paragraph} className={styles.answer}>
+                      {paragraph}
+                    </p>
+                  ))}
                 </details>
               ))}
             </div>
