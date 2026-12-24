@@ -61,6 +61,10 @@ const questions = [
     "We’re booking 20-minute fit calls now. We’ll talk through your phone setup and find a launch date that works for you.",
   ],
   [
+    "How does setup work?",
+    "We start with a free assessment of your shop's current processes to identify where Keepfire could recover revenue and improve customer follow-through.\n\nIf you're a good fit, we'll configure Keepfire around your existing tools and workflows, connect the agreed integrations, and train your team.\n\nYour subscription begins when you go live. If you're not satisfied, you can request a refund of your first subscription payment and any implementation fee paid within 30 days of going live. Separate text and phone usage charges are nonrefundable.",
+  ],
+  [
     "Can I keep my phone number?",
     "Usually, yes. We’ll check what your phone provider supports before we change anything.",
   ],
@@ -276,7 +280,11 @@ export default function Home() {
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className={styles.answer}>{answer}</p>
+                  {answer.split("\n\n").map((paragraph) => (
+                    <p key={paragraph} className={styles.answer}>
+                      {paragraph}
+                    </p>
+                  ))}
                 </details>
               ))}
             </div>
