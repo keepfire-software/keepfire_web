@@ -47,8 +47,8 @@ for (const width of [320, 390, 768, 1440]) {
     const included = page.getByRole("list").filter({ hasText: "Launch support" }).first();
     for (const item of [
       "Missed-call recovery",
-      "Callback and estimate follow-up",
-      "Clear owners for every follow-up",
+      "Callback, estimate, and customer follow-up",
+      "Clear ownership of outstanding work",
       "Incoming calls and staff text alerts",
       "Done-for-you setup and configuration",
       "Owner onboarding and team training",

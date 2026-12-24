@@ -14,28 +14,28 @@ const navItems = [
 const benefits = [
   [
     "01",
-    "Recover missed calls",
-    "A missed call becomes work someone can see and own.",
+    "Recover missed opportunities",
+    "Missed calls and outstanding estimates become actionable work instead of lost revenue.",
   ],
   [
     "02",
-    "Keep follow-up from disappearing",
-    "Callbacks and agreed estimate follow-up stay visible until they are handled.",
+    "Keep important work from falling through the cracks",
+    "Callbacks, customer commitments, and other critical next steps stay visible and owned until they're handled.",
   ],
   [
     "03",
-    "Show you what it recovered",
-    "You see what Keepfire caught and what came of it.",
+    "See the impact",
+    "See what Keepfire caught, what your team resolved, and how much revenue was recovered.",
   ],
 ] as const;
 
 const included = [
   ["Missed-call recovery", ""],
   [
-    "Callback and estimate follow-up",
+    "Callback, estimate, and customer follow-up",
     "Estimate follow-up is available by specific agreement, subject to setup and integration checks.",
   ],
-  ["Clear owners for every follow-up", ""],
+  ["Clear ownership of outstanding work", ""],
   [
     "Incoming calls and staff text alerts",
     "Connect eligible missed calls through conditional forwarding, a tracking number or verified phone-provider events. Keepfire pays for text alerts sent only to opted-in staff.",
