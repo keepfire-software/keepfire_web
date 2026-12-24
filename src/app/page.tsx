@@ -180,6 +180,10 @@ export default function Home() {
               <h2 className={styles.includedTitle}>
                 What Keepfire brings to your shop
               </h2>
+              <p className={styles.includedLead}>
+                We configure Keepfire around your team&apos;s existing tools,
+                workflows, and follow-up needs.
+              </p>
               <ul className={styles.includedList}>
                 {included.map(([label, detail]) => (
                   <li key={label}>
