@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ActionLink } from "@/components/ui/action-link";
-import { fitCallLinkProps } from "@/config/site";
+import { freeAssessmentLinkProps } from "@/config/site";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import styles from "./page.module.css";
 
@@ -57,7 +57,7 @@ const refundOffer = "Ask within 30 days of going live and we’ll refund your fi
 const questions = [
   [
     "When can I get started?",
-    "We’re booking 30-minute fit calls now. We’ll talk through your shop’s setup and find a launch date that works for you.",
+    "We’re booking free assessments now. We’ll talk through your shop’s setup and find a launch date that works for you.",
   ],
   [
     "How does setup work?",
@@ -106,8 +106,8 @@ export default function Home() {
                 Keepfire gives you and your team one place to see what needs attention, who's handling it, and what's been taken care of.
               </p>
               <div className={styles.actions}>
-                <ActionLink {...fitCallLinkProps}>
-                  Book a 30-minute fit call{" "}
+                <ActionLink {...freeAssessmentLinkProps}>
+                  Book a free assessment{" "}
                   <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
                 </ActionLink>
               </div>
@@ -149,8 +149,8 @@ export default function Home() {
                 </ul>
                 <p className={styles.usage}>{usageCosts}</p>
 
-                <ActionLink {...fitCallLinkProps} className={styles.cardAction}>
-                  Book a 30-minute fit call
+                <ActionLink {...freeAssessmentLinkProps} className={styles.cardAction}>
+                  Book a free assessment
                 </ActionLink>
                 <p className={styles.finePrint}>
                   No card. No setup commitment on the call.
@@ -248,7 +248,7 @@ export default function Home() {
             <h2>We&apos;re opening Keepfire to our first 5 HVAC companies.</h2>
             <div>
               <p className={styles.launchCopy}>
-                Book a fit call and we&apos;ll figure out whether Keepfire
+                Book a free assessment and we&apos;ll figure out whether Keepfire
                 actually makes sense for your shop. If we can&apos;t see a
                 credible path to Keepfire paying for itself, I&apos;ll tell you
                 not to use it.
@@ -297,8 +297,8 @@ export default function Home() {
               is worth your time.
             </p>
             <div className={styles.actions}>
-              <ActionLink {...fitCallLinkProps}>
-                Book a 30-minute fit call{" "}
+              <ActionLink {...freeAssessmentLinkProps}>
+                Book a free assessment
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </ActionLink>
               <span className={styles.finePrint}>

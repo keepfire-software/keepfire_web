@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fitCallLinkProps } from "@/config/site";
+import { freeAssessmentLinkProps } from "@/config/site";
 import { BrandLockup } from "./brand-lockup";
 import { ActionLink } from "./ui/action-link";
 
@@ -43,11 +43,11 @@ export function SiteHeader({
         ) : null}
 
         <ActionLink
-          {...fitCallLinkProps}
+          {...freeAssessmentLinkProps}
           className="site-header-action"
-          aria-label="Book a fit call"
+          aria-label="Book a free assessment"
         >
-          Book a fit call
+          Book a free assessment
         </ActionLink>
       </div>
     </header>

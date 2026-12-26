@@ -1,4 +1,4 @@
-import { fitCallHref } from "../../src/config/site";
+import { freeAssessmentHref } from "../../src/config/site";
 import { expect, test, type Page } from "@playwright/test";
 
 async function expectContentFits(page: Page) {
@@ -70,10 +70,10 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(summary.getByText(/At a 50% gross margin/)).toBeVisible();
     await expectContentFits(page);
 
-    const calls = page.getByRole("link", { name: /Book a.*fit call/ });
+    const calls = page.getByRole("link", { name: /Book a.*free assessment/ });
     expect(await calls.count()).toBeGreaterThanOrEqual(3);
     for (const link of await calls.all()) {
-      await expect(link).toHaveAttribute("href", fitCallHref);
+      await expect(link).toHaveAttribute("href", freeAssessmentHref);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");
       const box = await link.boundingBox();
