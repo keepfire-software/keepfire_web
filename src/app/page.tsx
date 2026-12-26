@@ -19,8 +19,8 @@ const benefits = [
   ],
   [
     "02",
-    "Keep important work from falling through the cracks",
-    "Callbacks, customer commitments, and other critical next steps stay visible and owned until they're handled.",
+    "Keep jobs moving",
+    "Give your team a clear view of which customers need a callback, an update, or further attention.",
   ],
   [
     "03",
@@ -30,15 +30,14 @@ const benefits = [
 ] as const;
 
 const included = [
-  ["Missed-call recovery", ""],
   [
     "Callback, estimate, and customer follow-up",
-    "Estimate follow-up is available by specific agreement, subject to setup and integration checks.",
+    "Available workflows depend on your shop's needs, existing software, and implementation scope.",
   ],
   ["Clear ownership of outstanding work", ""],
   [
-    "Incoming calls and staff text alerts",
-    "Connect eligible missed calls through conditional forwarding, a tracking number or verified phone-provider events. Text alerts are sent only to opted-in staff.",
+    "Phone integration and staff text alerts",
+    "Supported connection methods include conditional forwarding, tracking numbers, and compatible phone-provider events. Text alerts are sent only to opted-in staff.",
   ],
   ["Done-for-you setup and configuration", ""],
   ["Owner onboarding and team training", ""],
@@ -51,14 +50,14 @@ const terms = [
   "Additional numbers quoted individually",
 ] as const;
 
-const usageCosts = "Phone and messaging usage charges are billed separately at cost each month and are nonrefundable. Staff text alerts are included.";
+const usageCosts = "Staff text alert functionality is included in your subscription. Phone and messaging usage charges are billed separately at cost each month and are nonrefundable.";
 
 const refundOffer = "Ask within 30 days of going live and we’ll refund your first subscription payment and any implementation fee paid, no questions asked.";
 
 const questions = [
   [
     "When can I get started?",
-    "We’re booking 20-minute fit calls now. We’ll talk through your shop’s setup and find a launch date that works for you.",
+    "We’re booking 30-minute fit calls now. We’ll talk through your shop’s setup and find a launch date that works for you.",
   ],
   [
     "How does setup work?",
@@ -94,25 +93,21 @@ export default function Home() {
               <div className={styles.eyebrow}>
                 <span>NOW SELECTING OUR FIRST 5 HVAC COMPANIES</span>
               </div>
-              <h1>You already paid to get that customer on the phone.</h1>
+              <h1>Stop losing jobs you should have won.</h1>
               <p className={styles.lead}>
-                <strong>Some loose ends cost you revenue.</strong>
-                <br></br>A missed call lands in the call log. An estimate sits
-                in the system. A callback gets written down somewhere. Nobody
-                clearly owns what happens next.
+                <strong>Win more of the business coming your way.</strong>
+                <br></br>A homeowner calls while your office is busy. A technician spends an hour putting together an estimate. Nobody follows up, and you lose the job to a competitor.
               </p>
               <p className={styles.lead}>
-                <strong>Others cost you trust.</strong>
-                <br></br>A customer waits for an update. A job stalls without a
-                next step. Everyone assumes someone else handled it.
+                <strong>Know your customers are being taken care of.</strong>
+                <br></br>Between incoming calls, scheduling, dispatching, and customer updates, your office already has enough to manage.
               </p>
               <p className={styles.lead}>
-                Keepfire turns those loose ends into visible, owned work until
-                they&apos;re actually handled.
+                Keepfire gives you and your team one place to see what needs attention, who's handling it, and what's been taken care of.
               </p>
               <div className={styles.actions}>
                 <ActionLink {...fitCallLinkProps}>
-                  Book a 20-minute fit call{" "}
+                  Book a 30-minute fit call{" "}
                   <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
                 </ActionLink>
               </div>
@@ -155,7 +150,7 @@ export default function Home() {
                 <p className={styles.usage}>{usageCosts}</p>
 
                 <ActionLink {...fitCallLinkProps} className={styles.cardAction}>
-                  Book a 20-minute fit call
+                  Book a 30-minute fit call
                 </ActionLink>
                 <p className={styles.finePrint}>
                   No card. No setup commitment on the call.
@@ -185,8 +180,7 @@ export default function Home() {
                 What Keepfire brings to your shop
               </h2>
               <p className={styles.includedLead}>
-                We configure Keepfire around your team&apos;s existing tools,
-                workflows, and follow-up needs.
+                Your exact setup and included capabilities are confirmed during your free assessment, before you commit.
               </p>
               <ul className={styles.includedList}>
                 {included.map(([label, detail]) => (
@@ -304,7 +298,7 @@ export default function Home() {
             </p>
             <div className={styles.actions}>
               <ActionLink {...fitCallLinkProps}>
-                Book a 20-minute fit call{" "}
+                Book a 30-minute fit call{" "}
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </ActionLink>
               <span className={styles.finePrint}>
