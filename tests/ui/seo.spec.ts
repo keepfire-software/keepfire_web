@@ -67,9 +67,13 @@ for (const { href } of topicPages) {
   }
 }
 
-test("landing pages link to homepage sections and each other", async ({ page }) => {
+test("landing pages are linked from the homepage footer only and link to each other", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("main").getByRole("link", { name: "HVAC missed call recovery" }).click();
+  for (const { href, label } of topicPages) {
+    await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(0);
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: label })).toBeVisible();
+  }
+  await page.getByRole("contentinfo").getByRole("link", { name: "HVAC missed call recovery" }).click();
   await expect(page).toHaveURL(/\/hvac-missed-call-recovery$/);
   await page.getByRole("main").getByRole("link", { name: /unsold HVAC estimates/ }).click();
   await expect(page).toHaveURL(/\/hvac-estimate-follow-up$/);
