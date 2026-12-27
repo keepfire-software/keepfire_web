@@ -2,10 +2,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ActionLink } from "@/components/ui/action-link";
 import { JsonLd } from "@/components/json-ld";
-import { freeAssessmentLinkProps, siteConfig, topicPages } from "@/config/site";
+import { freeAssessmentLinkProps, siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import Link from "next/link";
 import styles from "./page.module.css";
 
 const title = "HVAC Missed Call & Estimate Follow-Up Software | Keepfire";
@@ -219,14 +218,6 @@ export default function Home() {
                 <h2 className={styles.benefitTitle}>{title}</h2>
                 <p className={styles.benefitCopy}>{description}</p>
               </article>
-            ))}
-          </div>
-          <div className={`site-container ${styles.topicLinks}`}>
-            {topicPages.map(({ href, label }) => (
-              <Link key={href} href={href}>
-                {label}
-                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-              </Link>
             ))}
           </div>
         </section>
