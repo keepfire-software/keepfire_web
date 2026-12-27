@@ -35,7 +35,7 @@ for (const width of [320, 390, 768, 1440]) {
     for (const card of [price, page.getByRole("complementary", { name: "Launch pricing summary" })]) {
       await expect(card.getByText(/Up to 15 active users and one agreed phone integration/)).toBeVisible();
       await expect(card.getByText(/Additional numbers quoted individually/)).toBeVisible();
-      await expect(card.getByText("Phone and messaging usage charges are billed separately at cost each month and are nonrefundable. Staff text alerts are included.")).toBeVisible();
+      await expect(card.getByText("Staff text alert functionality is included in your subscription. Phone and messaging usage charges are billed separately at cost each month and are nonrefundable.")).toBeVisible();
     }
     await expect(page.getByText(/21 days|normal call usage.*included|first month upfront/i)).toHaveCount(0);
     await expectContentFits(page);
@@ -45,10 +45,9 @@ for (const width of [320, 390, 768, 1440]) {
     ).toBeVisible();
     const included = page.getByRole("list").filter({ hasText: "Launch support" }).first();
     for (const item of [
-      "Missed-call recovery",
       "Callback, estimate, and customer follow-up",
       "Clear ownership of outstanding work",
-      "Incoming calls and staff text alerts",
+      "Phone integration and staff text alerts",
       "Done-for-you setup and configuration",
       "Owner onboarding and team training",
       "Launch support",

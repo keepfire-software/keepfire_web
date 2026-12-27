@@ -101,6 +101,9 @@ body {
 .brand-lockup img { width: 26px; height: 26px; object-fit: contain; }
 .site-footer { padding-block: 32px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .site-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; width: 100%; }
+.site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer nav a:hover { color: var(--foreground); }
 
 @media (min-width: 24rem) { :root { --page-gutter: 20px; } }
 @media (min-width: 48rem) {
