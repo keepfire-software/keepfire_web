@@ -1,0 +1,34 @@
+.page { min-height: 100svh; overflow-wrap: anywhere; }
+.article { padding-block: 24px 48px; }
+.article > * { max-width: 44rem; }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: .8125rem; color: var(--muted); }
+.breadcrumb a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.breadcrumb a:hover { color: var(--foreground); }
+.article h1 { margin-top: 16px; color: var(--foreground); font-size: clamp(2.125rem, 8.5vw, 2.375rem); font-weight: 600; line-height: 1.1; letter-spacing: -.015em; text-wrap: pretty; }
+.lead { margin-top: 20px; font-size: 1.0625rem; line-height: 1.55; color: var(--muted); }
+.body { font-size: 1rem; line-height: 1.6; }
+.body h2 { margin-top: 48px; color: var(--foreground); font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: pretty; }
+.body h3 { margin-top: 28px; color: var(--foreground); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.body p { margin-top: 16px; }
+.body h3 + p { margin-top: 8px; }
+.body :is(ul, ol) { display: grid; gap: 12px; margin-top: 16px; padding-left: 24px; }
+.body ul { list-style: disc; }
+.body ol { list-style: decimal; }
+.body li::marker { color: var(--accent); }
+.body strong { color: var(--foreground); font-weight: 600; }
+.body a { color: var(--accent-hover); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.body blockquote { margin-top: 12px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: var(--radius-group); }
+.closing { padding-block: 48px; background: var(--surface-nav); }
+.closing h2 { max-width: 22em; color: var(--foreground); font-size: 1.875rem; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: pretty; }
+.closing p { max-width: 32em; margin-top: 20px; color: var(--muted); font-size: 1.0625rem; line-height: 1.6; }
+.action { width: 100%; margin-top: 24px; }
+
+@media (min-width: 36rem) { .action { width: auto; } }
+@media (min-width: 48rem) {
+  .article { padding-block: 32px 80px; }
+  .article h1 { font-size: 3rem; }
+  .lead { font-size: 1.25rem; }
+  .body { font-size: 1.0625rem; }
+  .body h2 { margin-top: 56px; font-size: 1.75rem; }
+  .closing { padding-block: 80px; }
+}

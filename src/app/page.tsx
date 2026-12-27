@@ -1,9 +1,58 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ActionLink } from "@/components/ui/action-link";
-import { freeAssessmentLinkProps } from "@/config/site";
+import { JsonLd } from "@/components/json-ld";
+import { freeAssessmentLinkProps, siteConfig, topicPages } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import Link from "next/link";
 import styles from "./page.module.css";
+
+const title = "HVAC Missed Call & Estimate Follow-Up Software | Keepfire";
+
+export const metadata = pageMetadata({
+  title,
+  description: siteConfig.description,
+  path: "/",
+});
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      email: "support@keepfire.app",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      publisher: { "@id": `${siteConfig.url}/#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      publisher: { "@id": `${siteConfig.url}/#organization` },
+      offers: {
+        "@type": "Offer",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          minPrice: 500,
+          priceCurrency: "USD",
+          unitText: "month",
+        },
+      },
+    },
+  ],
+};
 
 const navItems = [
   { href: "#how-it-helps", label: "How it helps" },
@@ -84,6 +133,7 @@ const questions = [
 export default function Home() {
   return (
     <div className={styles.page}>
+      <JsonLd data={structuredData} />
       <SiteHeader navItems={navItems} />
 
       <main>
@@ -103,7 +153,7 @@ export default function Home() {
                 <br></br>Between incoming calls, scheduling, dispatching, and customer updates, your office already has enough to manage.
               </p>
               <p className={styles.lead}>
-                Keepfire gives you and your team one place to see what needs attention, who's handling it, and what's been taken care of.
+                Keepfire gives you and your team one place to see what needs attention, who&apos;s handling it, and what&apos;s been taken care of.
               </p>
               <div className={styles.actions}>
                 <ActionLink {...freeAssessmentLinkProps}>
@@ -168,6 +218,14 @@ export default function Home() {
                 <h2 className={styles.benefitTitle}>{title}</h2>
                 <p className={styles.benefitCopy}>{description}</p>
               </article>
+            ))}
+          </div>
+          <div className={`site-container ${styles.topicLinks}`}>
+            {topicPages.map(({ href, label }) => (
+              <Link key={href} href={href}>
+                {label}
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
             ))}
           </div>
         </section>
