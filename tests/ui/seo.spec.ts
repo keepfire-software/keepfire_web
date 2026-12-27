@@ -27,7 +27,10 @@ test("every page has unique, complete search metadata", async ({ page, request }
   }
   expect(titles.size).toBe(paths.length);
   expect(descriptions.size).toBe(paths.length);
-  expect((await request.get("/og.png")).ok()).toBe(true);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("sizes", "180x180");
+  for (const image of ["/og.png", "/keepfire_logo.png"]) {
+    expect((await request.get(image)).ok()).toBe(true);
+  }
 });
 
 test("robots and sitemap use the production host", async ({ request }) => {

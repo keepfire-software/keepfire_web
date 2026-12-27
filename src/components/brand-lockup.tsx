@@ -12,6 +12,8 @@ export function BrandLockup() {
       <Image
         src={keepfireLogo}
         alt=""
+        width={26}
+        height={26}
         priority
       />
       <span>KEEPFIRE</span>

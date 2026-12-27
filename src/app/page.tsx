@@ -24,6 +24,7 @@ const structuredData = {
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
+      logo: `${siteConfig.url}/keepfire_logo.png`,
       email: "support@keepfire.app",
     },
     {
