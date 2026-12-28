@@ -95,8 +95,8 @@ export default function MissedCallRecovery() {
       <p>
         Usually. You keep your number and your carrier. We check what your phone
         provider supports before changing anything, then set it up and train
-        your team. Pricing starts at $500 a month from go-live, with phone and
-        messaging usage billed separately at cost.{" "}
+        your team. Pricing starts at $500 a month from go-live, with phone
+        usage billed separately at cost.{" "}
         <Link href="/#pricing">See full pricing and the 30-day refund</Link>.
       </p>
       <p>

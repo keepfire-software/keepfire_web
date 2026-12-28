@@ -99,7 +99,7 @@ const terms = [
   "Additional numbers quoted individually",
 ] as const;
 
-const usageCosts = "Staff text alert functionality is included in your subscription. Phone and messaging usage charges are billed separately at cost each month and are nonrefundable.";
+const usageCosts = "Staff text alert functionality is included in your subscription. Phone usage charges are billed separately at cost each month and are nonrefundable.";
 
 const refundOffer = "Ask within 30 days of going live and we’ll refund your first subscription payment and any implementation fee paid, no questions asked.";
 
@@ -110,7 +110,7 @@ const questions = [
   ],
   [
     "How does setup work?",
-    "We start with a free assessment of your shop's current processes to identify where Keepfire could recover revenue and improve customer follow-through.\n\nIf you're a good fit, we'll configure Keepfire around your existing tools and workflows, connect the agreed integrations, and train your team.\n\nYour subscription begins when you go live. If you're not satisfied, you can request a refund of your first subscription payment and any implementation fee paid within 30 days of going live. Separate text and phone usage charges are nonrefundable.",
+    "We start with a free assessment of your shop's current processes to identify where Keepfire could recover revenue and improve customer follow-through.\n\nIf you're a good fit, we'll configure Keepfire around your existing tools and workflows, connect the agreed integrations, and train your team.\n\nYour subscription begins when you go live. If you're not satisfied, you can request a refund of your first subscription payment and any implementation fee paid within 30 days of going live. Separate phone usage charges are nonrefundable.",
   ],
   [
     "Can I keep my phone number?",
@@ -352,7 +352,7 @@ export default function Home() {
                 <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </ActionLink>
               <span className={styles.finePrint}>
-                Starting at $500/month from go-live. Phone and messaging usage
+                Starting at $500/month from go-live. Phone usage
                 charges are billed separately at cost each month and are
                 nonrefundable. Staff text alerts are included. $1,000 one-time
                 implementation fee waived for our first 5 customers.
